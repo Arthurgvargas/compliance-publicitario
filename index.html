@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Publicitário — SMN Advogados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F8F9FB;
+      --surface:   #FFFFFF;
+      --navy:      #1A3A5C;
+      --navy-deep: #0F2438;
+      --gold:      #C8A96E;
+      --gold-dim:  #E8D8B8;
+      --ink:       #0F1923;
+      --muted:     #6B7A8D;
+      --border:    #E2E7EE;
+      --radius:    6px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(248, 249, 251, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 max(24px, calc((100% - 1100px) / 2));
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 32px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--navy); }
+
+    nav a.cta-nav {
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 6px 18px;
+      border-radius: var(--radius);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a.cta-nav:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px max(24px, calc((100% - 1100px) / 2)) 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Linha diagonal dourada — o signature element */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -60px;
+      width: 3px;
+      height: 160%;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim) 30%, var(--gold) 55%, var(--gold-dim) 80%, transparent);
+      transform: rotate(18deg);
+      transform-origin: top right;
+      opacity: 0.55;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -20px;
+      width: 1.5px;
+      height: 160%;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim) 30%, var(--gold-dim) 80%, transparent);
+      transform: rotate(18deg);
+      transform-origin: top right;
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy-deep);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--navy);
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 24px;
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── SEÇÃO: O QUE É ── */
+    .section {
+      padding: 100px max(24px, calc((100% - 1100px) / 2));
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--navy-deep);
+      line-height: 1.25;
+      max-width: 560px;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 32px 0;
+    }
+
+    /* grid dois blocos */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 64px;
+    }
+
+    .risk-list {
+      list-style: none;
+    }
+
+    .risk-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .risk-list li:last-child { border-bottom: none; }
+
+    .risk-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--gold);
+    }
+
+    .highlight-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: calc(var(--radius) * 2);
+      padding: 40px;
+    }
+
+    .highlight-box p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    .highlight-box strong {
+      font-weight: 600;
+      opacity: 1;
+      color: var(--gold-dim);
+    }
+
+    /* ── COMO FUNCIONA ── */
+    .how-section {
+      background: var(--surface);
+      padding: 100px max(24px, calc((100% - 1100px) / 2));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-connector {
+      position: absolute;
+      top: 20px;
+      right: -24px;
+      width: 48px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    .step:last-child .step-connector { display: none; }
+
+    .step-marker {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+
+    .step-marker svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .step h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ── FORMULÁRIO ── */
+    .form-section {
+      padding: 100px max(24px, calc((100% - 1100px) / 2));
+    }
+
+    .form-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .form-intro p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 16px;
+      font-weight: 300;
+    }
+
+    .form-note {
+      margin-top: 32px;
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      background: #FBF7F0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .form-note p {
+      font-size: 0.82rem !important;
+      color: var(--ink) !important;
+      line-height: 1.65 !important;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 2);
+      padding: 48px;
+      box-shadow: 0 4px 24px rgba(15, 25, 35, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    label .optional {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="url"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--navy);
+      background: var(--surface);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A8D' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 15px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active { transform: none; }
+
+    .form-footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* success / error */
+    .form-message {
+      display: none;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .form-message.success {
+      background: #EBF5F0;
+      color: #1A5C3A;
+      border: 1px solid #B0D9C1;
+    }
+
+    .form-message.error {
+      background: #FDF0EE;
+      color: #7A2318;
+      border: 1px solid #F2C4BE;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255,255,255,0.5);
+      padding: 40px max(24px, calc((100% - 1100px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .two-col,
+      .steps-grid,
+      .form-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .step-connector { display: none; }
+
+      .form-card { padding: 32px 24px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary, .btn-submit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">SMN<span>.</span> Advogados</div>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#formulario" class="cta-nav">Submeter conteúdo</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Compliance Publicitário</p>
+      <h1>Seu conteúdo publicado<br>com <em>segurança jurídica</em></h1>
+      <p>Criadores de conteúdo e influenciadores digitais têm obrigações legais específicas. Antes de publicar, nosso escritório analisa e emite um parecer para garantir que sua campanha está em conformidade.</p>
+      <a href="#formulario" class="btn-primary">Submeter conteúdo para análise</a>
+      <div class="hero-badges">
+        <div class="badge"><span class="badge-dot"></span> CONAR</div>
+        <div class="badge"><span class="badge-dot"></span> LGPD</div>
+        <div class="badge"><span class="badge-dot"></span> CDC</div>
+        <div class="badge"><span class="badge-dot"></span> Marco Civil da Internet</div>
+        <div class="badge"><span class="badge-dot"></span> Resolução ANVISA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE É -->
+  <section class="section">
+    <p class="section-label">O contexto</p>
+    <h2>Publicidade digital tem regras. Muitas.</h2>
+    <div class="divider"></div>
+    <p class="section-intro">O mercado de criadores de conteúdo cresceu com velocidade maior do que a produção de conhecimento jurídico sobre o tema. As obrigações existem, as sanções também.</p>
+
+    <div class="two-col">
+      <ul class="risk-list">
+        <li>
+          <svg class="risk-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L2 17h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Identificação inadequada de publicidade paga, contrariando as diretrizes do CONAR e as resoluções do BACEN para publicidade financeira
+        </li>
+        <li>
+          <svg class="risk-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L2 17h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Uso indevido de dados pessoais de seguidores para fins promocionais sem base legal na LGPD
+        </li>
+        <li>
+          <svg class="risk-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L2 17h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Afirmações de saúde e eficácia de produtos sem respaldo técnico, sujeitas às restrições da ANVISA
+        </li>
+        <li>
+          <svg class="risk-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L2 17h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Publicidade direcionada a menores de 12 anos, vedada pelo ECA e pelo CDC em determinados formatos
+        </li>
+        <li>
+          <svg class="risk-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L2 17h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 8v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Violação de direitos autorais e uso não autorizado de imagem, marca ou trilha sonora
+        </li>
+      </ul>
+
+      <div class="highlight-box">
+        <p>O parecer de compliance publicitário não é burocracia. É uma <strong>camada de proteção</strong> que preserva a reputação do criador, mantém o contrato com a marca e reduz a exposição a processos administrativos e cíveis.</p>
+        <br>
+        <p>Nossa análise cobre o conteúdo em si, o contexto da divulgação, as obrigações contratuais com o anunciante e o enquadramento regulatório específico da categoria do produto ou serviço promovido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how-section" id="como-funciona">
+    <p class="section-label">O processo</p>
+    <h2>Da submissão ao parecer, sem complicação</h2>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-connector"></div>
+        <div class="step-marker">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 1v10M5 7l4 4 4-4M2 13v2a1 1 0 001 1h12a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Você submete o conteúdo</h3>
+        <p>Preencha o formulário com os dados básicos da publicação e envie o arquivo ou link do conteúdo que deseja veicular. Vídeos, imagens, carrosséis ou textos.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-connector"></div>
+        <div class="step-marker">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4h14M2 9h10M2 14h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Nosso time analisa</h3>
+        <p>Um advogado especializado revisa o conteúdo à luz das normas aplicáveis à categoria do produto, à plataforma de destino e às obrigações do seu contrato com o anunciante.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Você recebe o parecer</h3>
+        <p>Enviamos por e-mail um parecer com a aprovação, ajustes recomendados ou pontos que exigem revisão antes da publicação, com fundamentação objetiva de cada orientação.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section class="form-section" id="formulario">
+    <div class="form-wrapper">
+      <div class="form-intro">
+        <p class="section-label">Submissão</p>
+        <h2>Envie seu conteúdo para análise</h2>
+        <p>Preencha as informações ao lado. Quanto mais contexto você fornecer sobre a campanha e o anunciante, mais preciso e ágil será o parecer.</p>
+
+        <div class="form-note">
+          <p>O prazo de retorno varia conforme a complexidade do conteúdo e o volume de solicitações. Você receberá uma confirmação de recebimento logo após o envio.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-message" id="form-success" role="alert">
+          Conteúdo recebido. Em breve você receberá a confirmação no e-mail informado.
+        </div>
+        <div class="form-message error" id="form-error" role="alert">
+          Não foi possível enviar. Verifique os campos e tente novamente.
+        </div>
+
+        <form id="compliance-form" action="https://formspree.io/f/SEU_ID_AQUI" method="POST" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail para retorno</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="plataforma">Plataforma de destino</label>
+              <select id="plataforma" name="plataforma" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>YouTube</option>
+                <option>LinkedIn</option>
+                <option>X (Twitter)</option>
+                <option>Facebook</option>
+                <option>Twitch</option>
+                <option>Outra</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tipo">Tipo de conteúdo</label>
+              <select id="tipo" name="tipo_conteudo" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Vídeo</option>
+                <option>Imagem</option>
+                <option>Carrossel</option>
+                <option>Texto / legenda</option>
+                <option>Stories</option>
+                <option>Live / transmissão</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="marca">Marca ou produto sendo promovido</label>
+            <input type="text" id="marca" name="marca_produto" placeholder="Nome do anunciante e produto ou serviço" required />
+          </div>
+
+          <div class="form-group">
+            <label for="link">Link do conteúdo <span class="optional">(se disponível)</span></label>
+            <input type="url" id="link" name="link_conteudo" placeholder="https://" />
+          </div>
+
+          <div class="form-group">
+            <label for="observacoes">Informações adicionais <span class="optional">(opcional)</span></label>
+            <textarea id="observacoes" name="observacoes" placeholder="Contexto da campanha, instruções do anunciante, dúvidas específicas, etc."></textarea>
+          </div>
+
+          <input type="hidden" name="_subject" value="Nova submissão — Compliance Publicitário" />
+          <input type="text" name="_gotcha" style="display:none" />
+
+          <button type="submit" class="btn-submit" id="submit-btn">Enviar para análise</button>
+          <p class="form-footer-note">Suas informações são tratadas com sigilo profissional.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">SMN<span>.</span> Advogados Associados</div>
+    <div>Florianópolis · São Paulo · Nova York</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('compliance-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('form-success');
+    const errorMsg = document.getElementById('form-error');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      submitBtn.textContent = 'Enviando...';
+      submitBtn.disabled = true;
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          successMsg.style.display = 'block';
+          form.reset();
+          successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          throw new Error('Falha no envio');
+        }
+      } catch {
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.textContent = 'Enviar para análise';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
